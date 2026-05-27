@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Música, género y pueblo gitano | Proyecto ApS 2026-27 | Universidad de Salamanca</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #1A1A1A;
+            --color-primary-dark: #000000;
+            --color-secondary: #B03A2E;
+            --color-accent: #E74C3C;
+            --color-cream: #F4F4F2;
+            --color-warm-white: #FAFAFA;
+            --color-text: #1A1A1A;
+            --color-text-light: #5A5A5A;
+            --color-border: #DCDCDC;
+            --font-display: 'Playfair Display', Georgia, serif;
+            --font-body: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.07);
+            --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.10);
+            --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.16);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-body);
+            font-size: 17px;
+            line-height: 1.7;
+            color: var(--color-text);
+            background-color: var(--color-warm-white);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* === USAL Bar === */
+        .usal-bar {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+            padding: 10px 0;
+            font-size: 13px;
+        }
+        .usal-bar-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .usal-bar a {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        .usal-bar a:hover { color: #fff; }
+        .usal-bar .usal-links { display: flex; gap: 24px; }
+
+        /* === Header === */
+        .header {
+            background: var(--color-warm-white);
+            border-bottom: 1px solid var(--color-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 90px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            text-decoration: none;
+        }
+        .logo-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(145deg, var(--color-secondary) 0%, var(--color-primary) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+        .logo-text { display: flex; flex-direction: column; }
+        .logo-title {
+            font-family: var(--font-display);
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--color-primary);
+            line-height: 1.2;
+        }
+        .logo-subtitle {
+            font-size: 12px;
+            color: var(--color-text-light);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+        .nav { display: flex; align-items: center; gap: 8px; }
+        .nav a {
+            padding: 10px 18px;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--color-text);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+        .nav a:hover { color: var(--color-primary); background: rgba(123, 30, 58, 0.04); }
+        .nav a.active { color: var(--color-primary); background: rgba(123, 30, 58, 0.08); }
+
+        /* === Hero === */
+        .hero {
+            background: linear-gradient(165deg, var(--color-cream) 0%, var(--color-warm-white) 50%, #EBEBEB 100%);
+            padding: 100px 40px 120px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -200px;
+            right: -200px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 0, 0, 0.04) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(123, 30, 58, 0.08);
+            color: var(--color-primary);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 28px;
+        }
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(36px, 4.5vw, 58px);
+            font-weight: 700;
+            color: var(--color-primary);
+            line-height: 1.15;
+            margin-bottom: 28px;
+            max-width: 860px;
+        }
+        .hero-h1-sub {
+            font-size: 0.58em;
+            font-weight: 400;
+            color: var(--color-text);
+        }
+        .hero-h1-red {
+            color: var(--color-secondary);
+        }
+        .hero-description {
+            font-size: 20px;
+            color: var(--color-text-light);
+            max-width: 680px;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+        .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 32px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-family: var(--font-body);
+        }
+        .btn-primary {
+            background: linear-gradient(145deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+        .btn-secondary {
+            background: white;
+            color: var(--color-primary);
+            border: 2px solid var(--color-border);
+            box-shadow: var(--shadow-sm);
+        }
+        .btn-secondary:hover { border-color: var(--color-primary); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .btn-instagram {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+        .btn-instagram:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+
+        /* === Sections === */
+        .section { padding: 100px 40px; }
+        .section-alt { background: var(--color-cream); }
+        .section-header {
+            max-width: 1280px;
+            margin: 0 auto 60px;
+            text-align: center;
+        }
+        .section-tag {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--color-secondary);
+            margin-bottom: 16px;
+        }
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 40px;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 20px;
+        }
+        .section-description {
+            font-size: 18px;
+            color: var(--color-text-light);
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        /* === Cards Grid === */
+        .cards-grid {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 32px;
+        }
+        .cards-grid .card {
+            flex: 0 1 420px;
+        }
+        .card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--color-border);
+            transition: var(--transition);
+        }
+        .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: transparent; }
+        .card-header {
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+        .card-header img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+        .card-badge {
+            position: absolute;
+            top: 14px;
+            left: 16px;
+            background: var(--color-primary);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .card-badge.master { background: #555555; }
+        .card-students {
+            position: absolute;
+            bottom: 14px;
+            right: 16px;
+            background: rgba(0,0,0,0.45);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .card-content { padding: 32px; }
+        .card-meta {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 12px;
+            font-size: 13px;
+            color: var(--color-secondary);
+            font-weight: 600;
+        }
+        .card h3 {
+            font-family: var(--font-display);
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+        .card p {
+            color: var(--color-text-light);
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+        .card-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+            opacity: 0;
+        }
+        .card.expanded .card-details {
+            max-height: 600px;
+            opacity: 1;
+        }
+        .card-details ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 8px;
+        }
+        .card-details li {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--color-border);
+            position: relative;
+            padding-left: 24px;
+            color: var(--color-text-light);
+            font-size: 15px;
+        }
+        .card-details li:last-child { border-bottom: none; }
+        .card-details li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 8px;
+            height: 8px;
+            background: var(--color-secondary);
+            border-radius: 50%;
+            opacity: 0.6;
+        }
+        .card-details li strong {
+            color: var(--color-text);
+            font-weight: 600;
+        }
+        .expand-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--color-primary);
+            font-weight: 600;
+            font-size: 15px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            font-family: var(--font-body);
+            transition: var(--transition);
+        }
+        .expand-btn:hover { gap: 12px; }
+        .expand-btn svg { transition: var(--transition); }
+        .card.expanded .expand-btn svg { transform: rotate(90deg); }
+
+        /* === Objective === */
+        .objective-section {
+            background: linear-gradient(145deg, var(--color-cream) 0%, #E8E8E8 100%);
+            border-top: 1px solid var(--color-border);
+            border-bottom: 1px solid var(--color-border);
+        }
+        .objective-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .objective-icon {
+            width: 100%;
+            max-width: 700px;
+            height: 280px;
+            margin: 0 auto 36px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+        .objective-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 8%;
+            display: block;
+        }
+        .objective-content h2 {
+            font-family: var(--font-display);
+            font-size: 36px;
+            color: var(--color-primary);
+            margin-bottom: 20px;
+        }
+        .objective-content p {
+            color: var(--color-text-light);
+            font-size: 19px;
+            max-width: 760px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* === ODS Badges === */
+        .ods-badges {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 28px;
+            flex-wrap: wrap;
+        }
+        .ods-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            color: white;
+        }
+        .ods-4 { background: #922B21; }
+        .ods-5 { background: #B03A2E; }
+        .ods-10 { background: #333333; }
+
+        /* === Objectives List === */
+        .objectives-list {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .objective-item {
+            background: white;
+            border: 1px solid var(--color-border);
+            border-radius: 16px;
+            padding: 28px 32px;
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        .objective-item:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .objective-number {
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            background: linear-gradient(145deg, var(--color-secondary) 0%, var(--color-primary) 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            font-family: var(--font-display);
+        }
+        .objective-text {
+            font-size: 16px;
+            color: var(--color-text-light);
+            line-height: 1.7;
+        }
+
+        /* === Timeline === */
+        .timeline {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            padding: 20px 0;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--color-primary), var(--color-secondary));
+            transform: translateX(-50%);
+            opacity: 0.3;
+        }
+        .timeline-item {
+            position: relative;
+            margin: 48px 0;
+            display: flex;
+            align-items: flex-start;
+        }
+        .timeline-item:nth-child(odd) { flex-direction: row-reverse; }
+        .timeline-marker {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 16px;
+            background: var(--color-primary);
+            border: 4px solid var(--color-cream);
+            border-radius: 50%;
+            z-index: 2;
+            box-shadow: var(--shadow-sm);
+        }
+        .timeline-card {
+            background: white;
+            border: 1px solid var(--color-border);
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+            width: 43%;
+            transition: var(--transition);
+        }
+        .timeline-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .timeline-card h3 {
+            font-family: var(--font-display);
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: 8px;
+        }
+        .timeline-card .timeline-date {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-secondary);
+            margin-bottom: 16px;
+        }
+        .timeline-card ul { list-style: none; padding: 0; }
+        .timeline-card li {
+            padding: 6px 0;
+            color: var(--color-text-light);
+            font-size: 15px;
+            position: relative;
+            padding-left: 20px;
+        }
+        .timeline-card li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 6px;
+            height: 6px;
+            background: var(--color-secondary);
+            border-radius: 50%;
+            opacity: 0.5;
+        }
+
+        /* === Team === */
+        .team-grid {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        .team-card {
+            background: white;
+            border: 1px solid var(--color-border);
+            border-radius: 16px;
+            padding: 24px 28px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        .team-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .team-name {
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: 4px;
+        }
+        .team-affiliation {
+            font-size: 13px;
+            color: var(--color-secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        .team-role {
+            font-size: 14px;
+            color: var(--color-text-light);
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        .team-email {
+            font-size: 13px;
+            color: var(--color-primary);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .team-email:hover { text-decoration: underline; }
+
+        /* === Partners === */
+        .partners-section {
+            background: linear-gradient(145deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+            padding: 60px 40px;
+        }
+        .partners-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            text-align: center;
+            color: white;
+        }
+        .partners-content h3 {
+            font-family: var(--font-display);
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+        .partners-content > p { opacity: 0.85; margin-bottom: 32px; }
+        .partners-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+        .partner-logo {
+            background: white;
+            padding: 14px 22px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            min-width: 140px;
+        }
+        .partner-logo:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .partner-logo img { height: 60px; object-fit: contain; }
+        .partner-logo-text {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--color-primary);
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        /* === Footer === */
+        .footer {
+            background: var(--color-text);
+            color: white;
+            padding: 60px 40px 30px;
+        }
+        .footer-content { max-width: 1280px; margin: 0 auto; }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            padding-bottom: 48px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 32px;
+        }
+        .footer-brand { max-width: 320px; }
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .footer-logo-icon {
+            width: 44px;
+            height: 44px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+        .footer-logo-text {
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .footer-description { font-size: 14px; line-height: 1.7; opacity: 0.75; }
+        .footer-column h4 {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+            opacity: 0.6;
+        }
+        .footer-column ul { list-style: none; }
+        .footer-column li { margin-bottom: 12px; }
+        .footer-column a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-size: 15px;
+            transition: var(--transition);
+        }
+        .footer-column a:hover { color: white; }
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            opacity: 0.6;
+        }
+        .footer-links { display: flex; gap: 24px; }
+        .footer-links a { color: rgba(255,255,255,0.8); text-decoration: none; }
+        .footer-links a:hover { color: white; }
+
+        /* === Responsive === */
+        @media (max-width: 1024px) {
+            .cards-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .timeline::before { left: 24px; }
+            .timeline-item, .timeline-item:nth-child(odd) { flex-direction: column; padding-left: 60px; }
+            .timeline-marker { left: 24px; }
+            .timeline-card { width: 100%; }
+        }
+        @media (max-width: 768px) {
+            .usal-bar-content { flex-direction: column; gap: 8px; }
+            .header-content { flex-direction: column; height: auto; padding: 20px; gap: 16px; }
+            .nav { flex-wrap: wrap; justify-content: center; }
+            .hero { padding: 60px 24px 80px; }
+            .section { padding: 60px 24px; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .team-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+            .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+            .partners-logos { gap: 16px; }
+            .partner-logo img { height: 48px; }
+        }
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 30px; }
+            .section-title { font-size: 30px; }
+            .hero-buttons { flex-direction: column; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+        }
+        .card:focus-within, .expand-btn:focus {
+            outline: 3px solid var(--color-primary);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- USAL Bar -->
+    <div class="usal-bar">
+        <div class="usal-bar-content">
+            <a href="https://www.usal.es" target="_blank">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                Universidad de Salamanca
+            </a>
+            <div class="usal-links">
+                <a href="https://musicologiafeminista.usal.es" target="_blank">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    </svg>
+                    musicologiafeminista.usal.es
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <a href="https://musicologiafeminista.usal.es" class="logo">
+                <div class="logo-icon">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 18V5l12-2v13"></path>
+                        <circle cx="6" cy="18" r="3"></circle>
+                        <circle cx="18" cy="16" r="3"></circle>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">Musicología Feminista</span>
+                    <span class="logo-subtitle">Universidad de Salamanca</span>
+                </div>
+            </a>
+            <nav class="nav">
+                <a href="https://aprendizajeservicio.github.io/">Inicio</a>
+                <a href="#asignaturas">Asignaturas</a>
+                <a href="#objetivos">Objetivos</a>
+                <a href="#cronograma">Cronograma</a>
+                <a href="#equipo">Equipo</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-badge">
+                <span>&#9679;</span> IV Convocatoria ApS · Curso 2026-27
+            </span>
+            <h1>Música, género y pueblo gitano<br><span class="hero-h1-sub"><span class="hero-h1-red">La herencia de la Generación del 27</span> como puente hacia la comunidad gitana en Salamanca (1927-2027)</span></h1>
+            <p class="hero-description">
+                El proyecto analiza los arquetipos de género y música construidos por la Generación del 27 sobre la cultura gitana y los contrasta con las identidades de la comunidad gitana hoy. Un proyecto de Aprendizaje-Servicio de la Universidad de Salamanca, curso 2026-27.
+            </p>
+            <div class="hero-buttons">
+                <a href="#asignaturas" class="btn btn-primary">
+                    Ver asignaturas
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </a>
+                <a href="https://www.instagram.com/mujeres.sinescrupulos/" target="_blank" class="btn btn-instagram">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                    @mujeres.sinescrupulos
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Objetivo principal -->
+    <section class="section objective-section">
+        <div class="objective-content">
+            <div class="objective-icon"><img src="img/objetivos.jpg" alt="Objetivo del proyecto"></div>
+            <h2>Objetivo del proyecto</h2>
+            <p>A través de un análisis histórico por el centenario de la Generación del 27 (1927-2027), se realizará trabajo de campo etnomusicológico y estudio de la representación mediática, para producir materiales de utilidad para la Fundación Secretariado Gitano en favor de la igualdad, contra la violencia y la no discriminación.</p>
+            <div class="ods-badges">
+                <span class="ods-badge ods-4">ODS 4 · Educación de calidad</span>
+                <span class="ods-badge ods-5">ODS 5 · Igualdad de género</span>
+                <span class="ods-badge ods-10">ODS 10 · Reducción de desigualdades</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Actividades por Asignatura -->
+    <section class="section section-alt" id="asignaturas">
+        <div class="section-header">
+            <span class="section-tag">Aprendizaje-Servicio</span>
+            <h2 class="section-title">Actividades por Asignatura</h2>
+            <p class="section-description">
+                Cinco asignaturas del Grado en Historia y Ciencias de la Música y del Máster en Música Hispana participan con actividades específicas de investigación y acción social.
+            </p>
+        </div>
+
+        <div class="cards-grid">
+
+            <!-- Card 1: La Música del Siglo XX-1 -->
+            <article class="card" id="card-sigloxx">
+                <div class="card-header">
+                    <img src="img/sigloXX.jpg" alt="La Música del Siglo XX-1">
+                    <span class="card-badge">Grado</span>
+                </div>
+                <div class="card-content">
+                    <div class="card-meta">
+                        <span>Curso 2026-2027</span>
+                    </div>
+                    <h3>La Música del Siglo XX-1</h3>
+                    <p><strong>Coordinadoras:</strong> Dra. María Palacios Nieto e Isabel Jiménez Gutiérrez</p>
+                    <div class="card-details">
+                        <ul>
+                            <li><strong>Fichas críticas:</strong> Análisis de obras del 27 con perspectiva de género e interseccionalidad: <em>El amor brujo</em>, el <em>Romancero gitano</em> y el Concurso de Cante Jondo</li>
+                            <li><strong>Pregunta central:</strong> ¿Qué imagen de la mujer gitana construye <em>El amor brujo</em>? ¿Tiene Candela voz propia o es una proyección del compositor?</li>
+                            <li><strong>Análisis de masculinidad:</strong> Cómo se construye la masculinidad gitana en el concurso de cante jondo</li>
+                            <li><strong>Marco teórico:</strong> Musicología feminista (McClary, Citron) y estudios poscoloniales (Spivak)</li>
+                        </ul>
+                    </div>
+                    <button class="expand-btn" onclick="toggleCard('card-sigloxx')">
+                        Ver detalles
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </article>
+
+            <!-- Card 2: Antropología y Folklore -->
+            <article class="card" id="card-antropologia">
+                <div class="card-header">
+                    <img src="img/antropologia.jpg" alt="Antropología y Folklore" style="object-position: center 20%;">
+                    <span class="card-badge">Grado</span>
+
+                </div>
+                <div class="card-content">
+                    <div class="card-meta">
+                        <span>Curso 2026-2027</span>
+                    </div>
+                    <h3>Antropología y Folklore</h3>
+                    <p><strong>Coordinadoras:</strong> Dra. M.ª Jesús Pena Castro y Marta Rodrigo Hernández</p>
+                    <div class="card-details">
+                        <ul>
+                            <li><strong>Entrevistas etnomusicológicas:</strong> Con mujeres y hombres gitanos de Salamanca en colaboración con la Fundación Secretariado Gitano</li>
+                            <li><strong>Temáticas:</strong> Transmisión intergeneracional del saber musical y percepción de los estereotipos de género proyectados desde fuera</li>
+                            <li><strong>Atención especial:</strong> Si las mujeres entrevistadas reconocen, rechazan o resignifican el arquetipo de la «gitana española y pasional»</li>
+                            <li><strong>Producto:</strong> Construcción de un archivo oral de testimonios</li>
+                            <li><strong>Protocolo ético:</strong> Paridad de género, consentimiento informado y devolución de materiales</li>
+                        </ul>
+                    </div>
+                    <button class="expand-btn" onclick="toggleCard('card-antropologia')">
+                        Ver detalles
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </article>
+
+            <!-- Card 3: Crítica Musical e Historia de la Interpretación -->
+            <article class="card" id="card-critica">
+                <div class="card-header">
+                    <img src="img/critica_musical.jpg" alt="Crítica Musical e Historia de la Interpretación" style="object-position: top;">
+                    <span class="card-badge">Grado</span>
+
+                </div>
+                <div class="card-content">
+                    <div class="card-meta">
+                        <span>Curso 2026-2027</span>
+                    </div>
+                    <h3>Crítica Musical e Historia de la Interpretación</h3>
+                    <p><strong>Coordinadora:</strong> Dra. Ana Lombardía Gómez</p>
+                    <div class="card-details">
+                        <ul>
+                            <li><strong>Análisis crítico:</strong> Cantaoras gitanas contemporáneas (flamenco y/o fusión): Rocío Márquez, La Tremendita, Estrella Morente</li>
+                            <li><strong>Perspectiva:</strong> Cómo construyen, negocian o subvierten el arquetipo de la «mujer gitana apasionada» heredado del 27</li>
+                            <li><strong>Casos de estudio:</strong> Remedios Amaya, La Susi, La Paquera de Jerez en el cante; Carmen Amaya y La Jungla en el baile</li>
+                            <li><strong>Fichas de análisis:</strong> Construcción de la imagen artística, repertorio elegido y discurso público</li>
+                            <li><strong>Podcast:</strong> Al menos un episodio argumentando y debatiendo el análisis en formato audio</li>
+                        </ul>
+                    </div>
+                    <button class="expand-btn" onclick="toggleCard('card-critica')">
+                        Ver detalles
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </article>
+
+            <!-- Card 4: Medios de Comunicación y Música -->
+            <article class="card" id="card-medios">
+                <div class="card-header">
+                    <img src="img/musica_medios.jpg" alt="Medios de Comunicación y Música">
+                    <span class="card-badge">Grado</span>
+
+                </div>
+                <div class="card-content">
+                    <div class="card-meta">
+                        <span>Curso 2026-2027</span>
+                    </div>
+                    <h3>Medios de Comunicación y Música</h3>
+                    <p><strong>Coordinadora:</strong> Dra. Judith Helvia García</p>
+                    <div class="card-details">
+                        <ul>
+                            <li><strong>Análisis mediático:</strong> Representación de la música y la identidad gitana en el presente</li>
+                            <li><strong>Caso de estudio:</strong> Alba Flores y la revisión que ha realizado de su padre Antonio Flores, entre otros</li>
+                            <li><strong>Producción:</strong> Trabajos que dialogan con los análisis históricos realizados en asignaturas del mismo curso</li>
+                            <li><strong>Herramientas:</strong> Análisis del discurso mediático con perspectiva interseccional (etnia y género)</li>
+                        </ul>
+                    </div>
+                    <button class="expand-btn" onclick="toggleCard('card-medios')">
+                        Ver detalles
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </article>
+
+            <!-- Card 5: Máster - Música y Cultura en la Sociedad Contemporánea -->
+            <article class="card" id="card-master">
+                <div class="card-header">
+                    <img src="img/musica_cultura.jpg" alt="Música y Cultura en la Sociedad Contemporánea" style="object-position: center 15%;">
+                    <span class="card-badge master">Máster</span>
+
+                </div>
+                <div class="card-content">
+                    <div class="card-meta">
+                        <span>Curso 2026-2027</span>
+                    </div>
+                    <h3>Música y Cultura en la Sociedad Contemporánea</h3>
+                    <p><strong>Coordinador:</strong> Dr. Daniel Martín Sáez · <em>Máster en Música Hispana</em></p>
+                    <div class="card-details">
+                        <ul>
+                            <li><strong>Corpus:</strong> Análisis crítico de representación de artistas gitanas en revistas históricas, como <em>Ondas</em> (1925-1935)</li>
+                            <li><strong>Fuente primaria:</strong> Corpus digital MUSLYME-LexiMus</li>
+                            <li><strong>Figuras estudiadas:</strong> Pastora Imperio (cantante y bailaora gitana) y artistas flamencos como Angelillo</li>
+                            <li><strong>Análisis:</strong> Cómo fueron construidos mediáticamente en los años de la Generación del 27</li>
+                            <li><strong>Herramientas:</strong> Estadísticas e índices de intérpretes y cantantes disponibles en la base de datos LexiMus</li>
+                        </ul>
+                    </div>
+                    <button class="expand-btn" onclick="toggleCard('card-master')">
+                        Ver detalles
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- Objetivos -->
+    <section class="section" id="objetivos">
+        <div class="section-header">
+            <span class="section-tag">Objetivos</span>
+            <h2 class="section-title">Objetivos generales</h2>
+            <p class="section-description">
+                El proyecto actúa sobre la doble exclusión de etnia y género que sufre la comunidad gitana, con especial atención a las mujeres.
+            </p>
+        </div>
+        <div class="objectives-list">
+            <div class="objective-item">
+                <div class="objective-number">1</div>
+                <div class="objective-text">Analizar la construcción discursiva de feminidades y masculinidades en el repertorio musical del siglo XX asociado con el pueblo gitano, desde una perspectiva de género interseccional.</div>
+            </div>
+            <div class="objective-item">
+                <div class="objective-number">2</div>
+                <div class="objective-text">Identificar y cuestionar estereotipos de grupo cultural y de género en los medios actuales relacionados con el pueblo gitano, con el fin de prevenir posibles violencias.</div>
+            </div>
+            <div class="objective-item">
+                <div class="objective-number">3</div>
+                <div class="objective-text">Producir materiales —archivo oral, web— que devuelvan agencia narrativa a las mujeres y hombres gitanos/as de Salamanca entrevistados/as.</div>
+            </div>
+        </div>
+
+        <div style="margin-top: 60px;">
+            <div class="section-header" style="margin-bottom: 40px;">
+                <span class="section-tag">Aprendizaje</span>
+                <h2 class="section-title" style="font-size: 32px;">Objetivos de aprendizaje</h2>
+            </div>
+            <div class="objectives-list">
+                <div class="objective-item">
+                    <div class="objective-number">A</div>
+                    <div class="objective-text">Aplicar metodología etnomusicológica y periodística con enfoque de género en contextos reales.</div>
+                </div>
+                <div class="objective-item">
+                    <div class="objective-number">B</div>
+                    <div class="objective-text">Desarrollar competencias interculturales y perspectiva interseccional (etnia y género) en relación a las prácticas musicales.</div>
+                </div>
+                <div class="objective-item">
+                    <div class="objective-number">C</div>
+                    <div class="objective-text">Analizar críticamente la construcción discursiva de feminidades y masculinidades gitanas en el discurso musical y mediático.</div>
+                </div>
+                <div class="objective-item">
+                    <div class="objective-number">D</div>
+                    <div class="objective-text">Identificar y cuestionar estereotipos heredados en nuestra cultura.</div>
+                </div>
+                <div class="objective-item">
+                    <div class="objective-number">E</div>
+                    <div class="objective-text">Producir materiales de utilidad directa para la entidad social que devuelvan agencia narrativa a la comunidad gitana, con énfasis en la identidad de la mujer.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cronograma -->
+    <section class="section section-alt" id="cronograma">
+        <div class="section-header">
+            <span class="section-tag">Planificación temporal</span>
+            <h2 class="section-title">Cronograma del Proyecto</h2>
+            <p class="section-description">
+                Cinco fases que estructuran el desarrollo del proyecto a lo largo del curso académico 2026-2027.
+            </p>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-card">
+                    <h3>Fase 1: Formación y sensibilización</h3>
+                    <div class="timeline-date">Octubre – Noviembre 2026</div>
+                    <ul>
+                        <li>Sesión de formación de la Fundación Secretariado Gitano sobre historia, situación actual y cultura del pueblo gitano</li>
+                        <li>Doble discriminación étnica y de género de las mujeres gitanas</li>
+                        <li>La PDI coordinadora introduce el marco teórico: el centenario del 27 y los arquetipos de género</li>
+                        <li>Diseño de protocolos éticos para el trabajo de campo</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-card">
+                    <h3>Fase 2: Trabajos Fin de Grado</h3>
+                    <div class="timeline-date">Inicio del semestre</div>
+                    <ul>
+                        <li>Oferta de dos plazas de TFG para estudiantes de 4.º curso del Grado en Historia y Ciencias de la Música</li>
+                        <li>TFG 1: Análisis musicológico de los arquetipos de género en el repertorio del 27</li>
+                        <li>TFG 2: Etnografía de prácticas musicales en la comunidad gitana de Salamanca, o representación mediática de identidades femeninas</li>
+                        <li>Dirección: Dra. María Palacios y Dra. María Jesús Pena</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-card">
+                    <h3>Fase 3: Trabajo de campo y análisis crítico</h3>
+                    <div class="timeline-date">Noviembre – Diciembre 2026</div>
+                    <ul>
+                        <li>Entrevistas etnomusicológicas en barrios salmantinos con población gitana (Antropología de la Música)</li>
+                        <li>Elaboración de fichas críticas sobre obras del 27 con perspectiva de género (La Música del Siglo XX-1)</li>
+                        <li>Análisis crítico de cantaoras gitanas contemporáneas; producción de fichas y podcast (Crítica Musical)</li>
+                        <li>Cruce deliberado de datos entre asignaturas: el análisis histórico informa el trabajo de campo y viceversa</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-card">
+                    <h3>Fase 4: Producción audiovisual y análisis crítico</h3>
+                    <div class="timeline-date">Febrero – Marzo 2027</div>
+                    <ul>
+                        <li>Análisis de la representación mediática de la identidad gitana en el presente (Medios de Comunicación y Música)</li>
+                        <li>Análisis de artistas gitanas en revistas históricas con el corpus MUSLYME-LexiMus (Máster)</li>
+                        <li>Producción de herramientas que contrastan el imaginario heredado con las voces recogidas en el trabajo de campo</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-card">
+                    <h3>Fase 5: Devolución y difusión</h3>
+                    <div class="timeline-date">Abril – Junio 2027</div>
+                    <ul>
+                        <li>Sesión pública de presentación de resultados en Salamanca, con participación activa de las personas entrevistadas</li>
+                        <li>Participación de miembros de la Fundación Secretariado Gitano y del estudiantado</li>
+                        <li>Publicación de todos los materiales en la web pública del proyecto</li>
+                        <li>Entrega de materiales a la Fundación Secretariado Gitano para sus programas de comunicación, sensibilización e igualdad</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Equipo -->
+    <section class="section" id="equipo">
+        <div class="section-header">
+            <span class="section-tag">Personas</span>
+            <h2 class="section-title">Equipo del proyecto</h2>
+            <p class="section-description">
+                Equipo interdisciplinar formado por docentes de la Universidad de Salamanca y profesionales de las entidades colaboradoras.
+            </p>
+        </div>
+
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-name">Dra. María Palacios Nieto</div>
+                <div class="team-affiliation">USAL · Coordinadora</div>
+                <div class="team-role">PDI coordinadora (Musicología): diseño general del proyecto, coordinación con la Fundación Secretariado Gitano, supervisión global y elaboración de la memoria.</div>
+                <a href="mailto:mpalacios@usal.es" class="team-email">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    mpalacios@usal.es
+                </a>
+            </div>
+
+            <div class="team-card">
+                <div class="team-name">Dra. M.ª Jesús Pena Castro</div>
+                <div class="team-affiliation">USAL</div>
+                <div class="team-role">Antropología de la Música: diseño de los protocolos de entrevista, supervisión del trabajo de campo y construcción del archivo oral. Codirección de TFG.</div>
+                <a href="mailto:pena@usal.es" class="team-email">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    pena@usal.es
+                </a>
+            </div>
+
+            <div class="team-card">
+                <div class="team-name">Dra. Judith Helvia García</div>
+                <div class="team-affiliation">USAL</div>
+                <div class="team-role">Música y Medios de Comunicación: tutela del análisis mediático y de la producción audiovisual.</div>
+                <a href="mailto:helvia@usal.es" class="team-email">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    helvia@usal.es
+                </a>
+            </div>
+
+            <div class="team-card">
+                <div class="team-name">Dr. Daniel Martín Sáez</div>
+                <div class="team-affiliation">USAL</div>
+                <div class="team-role">Música y Cultura en la Sociedad Contemporánea (Máster): marco teórico aplicado al máster.</div>
+                <a href="mailto:danielmartin@usal.es" class="team-email">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    danielmartin@usal.es
+                </a>
+            </div>
+
+            <div class="team-card">
+                <div class="team-name">Isabel Jiménez Gutiérrez</div>
+                <div class="team-affiliation">USAL</div>
+                <div class="team-role">La Música del Siglo XX-1: marco teórico de género aplicado al repertorio del 27, supervisión de las fichas críticas.</div>
+                <a href="mailto:isabeljimeguti@usal.es" class="team-email">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    isabeljimeguti@usal.es
+                </a>
+            </div>
+
+            <div class="team-card">
+                <div class="team-name">Dra. Ana Lombardía Gómez</div>
+                <div class="team-affiliation">USAL</div>
+                <div class="team-role">Crítica Musical e Historia de la Interpretación: marco analítico sobre recepción e interpretación aplicado a intérpretes gitanas contemporáneas; supervisión de las fichas críticas y los podcast.</div>
+                <a href="mailto:ana.lombardia@usal.es" class="team-email">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    ana.lombardia@usal.es
+                </a>
+            </div>
+
+            <div class="team-card">
+                <div class="team-name">Aaròn Pérez Borrajo</div>
+                <div class="team-affiliation">USAL</div>
+                <div class="team-role">Coordinación de asignaturas y supervisión de trabajos de campo realizados.</div>
+                <a href="mailto:aaronborrajo@usal.es" class="team-email">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    aaronborrajo@usal.es
+                </a>
+            </div>
+
+            <div class="team-card">
+                <div class="team-name">Marta Rodrigo Hernández</div>
+                <div class="team-affiliation">USAL</div>
+                <div class="team-role">Antropología de la Música: trabajo de campo y construcción del archivo oral.</div>
+                <a href="mailto:martarh00@usal.es" class="team-email">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    martarh00@usal.es
+                </a>
+            </div>
+
+            <div class="team-card">
+                <div class="team-name">Natalia Palencia</div>
+                <div class="team-affiliation">ADAVAS · Salamanca</div>
+                <div class="team-role">Coordinación desde la Asociación de Asistencia a Víctimas de Agresiones Sexuales y Violencia de Género. Trabajo desde musicoterapia con mujeres gitanas.</div>
+                <a href="mailto:musicoterapiaadavas@gmail.com" class="team-email">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    musicoterapiaadavas@gmail.com
+                </a>
+            </div>
+
+            <div class="team-card">
+                <div class="team-name">Raúl Bermúdez</div>
+                <div class="team-affiliation">Fundación Secretariado Gitano</div>
+                <div class="team-role">Coordinación con el pueblo gitano de Salamanca. Relación directa con el colectivo desde su Secretariado. Asesoramiento.</div>
+                <a href="mailto:raul.bermudez@gitanos.org" class="team-email">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    raul.bermudez@gitanos.org
+                </a>
+            </div>
+
+            <div class="team-card">
+                <div class="team-name">Alba Gil Gallego</div>
+                <div class="team-affiliation">Fundación Secretariado Gitano</div>
+                <div class="team-role">Coordinación con el pueblo gitano de Salamanca. Relación directa con el colectivo desde su Secretariado. Asesoramiento.</div>
+                <a href="mailto:alba.gil@gitanos.org" class="team-email">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    alba.gil@gitanos.org
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Partners -->
+    <section class="partners-section">
+        <div class="partners-content">
+            <h3>Entidades participantes</h3>
+            <p>El proyecto se desarrolla en colaboración con las siguientes instituciones</p>
+            <div class="partners-logos">
+                <div class="partner-logo">
+                    <a href="https://www.usal.es" target="_blank" rel="noopener">
+                        <img src="LOGOS/logo_usal.png" alt="Universidad de Salamanca">
+                    </a>
+                </div>
+                <div class="partner-logo">
+                    <a href="https://www.gitanos.org/donde/castilla_y_leon/salamanca/" target="_blank" rel="noopener">
+                        <img src="LOGOS/Secretariado_Gitano.png" alt="Fundación Secretariado Gitano">
+                    </a>
+                </div>
+                <div class="partner-logo">
+                    <a href="https://adavas-salamanca.org/" target="_blank" rel="noopener">
+                        <img src="LOGOS/Adavas.png" alt="ADAVAS">
+                    </a>
+                </div>
+                <div class="partner-logo">
+                    <a href="https://asuntossociales.usal.es/aprendizaje-servicio/" target="_blank" rel="noopener">
+                        <img src="LOGOS/Aprendizaje_Servicio.png" alt="Aprendizaje y Servicio">
+                    </a>
+                </div>
+                <div class="partner-logo">
+                    <a href="https://www.instagram.com/mujeres.sinescrupulos/" target="_blank" rel="noopener">
+                        <img src="LOGOS/Mujeres_SinEscrupulos.jpg" alt="Mujeres Sin Escrúpulos">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <div class="footer-logo-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 18V5l12-2v13"></path>
+                                <circle cx="6" cy="18" r="3"></circle>
+                                <circle cx="18" cy="16" r="3"></circle>
+                            </svg>
+                        </div>
+                        <span class="footer-logo-text">Música, género y pueblo gitano</span>
+                    </div>
+                    <p class="footer-description">
+                        Proyecto de Aprendizaje-Servicio de la Universidad de Salamanca. Tercera fase de una línea consolidada de musicología feminista y comunitaria, documentada en musicologiafeminista.usal.es. IV Convocatoria, curso 2026-2027.
+                    </p>
+                </div>
+                <div class="footer-column">
+                    <h4>Navegación</h4>
+                    <ul>
+                        <li><a href="https://aprendizajeservicio.github.io/">Inicio</a></li>
+                        <li><a href="#asignaturas">Asignaturas</a></li>
+                        <li><a href="#objetivos">Objetivos</a></li>
+                        <li><a href="#cronograma">Cronograma</a></li>
+                        <li><a href="#equipo">Equipo</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Redes sociales</h4>
+                    <ul>
+                        <li><a href="https://www.instagram.com/mujeres.sinescrupulos/" target="_blank">@mujeres.sinescrupulos</a></li>
+                        <li><a href="https://www.instagram.com/musicologia_usal/" target="_blank">@musicologia_usal</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Universidad</h4>
+                    <ul>
+                        <li><a href="https://www.usal.es" target="_blank">Universidad de Salamanca</a></li>
+                        <li><a href="https://musicologia.usal.es" target="_blank">Musicología USAL</a></li>
+                        <li><a href="https://musicologiafeminista.usal.es" target="_blank">Musicología Feminista</a></li>
+                        <li><a href="https://leximus.usal.es" target="_blank">LexiMus USAL</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2027 Proyecto ApS 2026-27 · Universidad de Salamanca</span>
+                <div class="footer-links">
+                    <a href="https://www.usal.es/aviso-legal" target="_blank">Aviso legal</a>
+                    <a href="https://www.usal.es/politica-de-privacidad" target="_blank">Privacidad</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleCard(cardId) {
+            const card = document.getElementById(cardId);
+            const allCards = document.querySelectorAll('.card');
+            allCards.forEach(c => {
+                if (c.id !== cardId) {
+                    c.classList.remove('expanded');
+                    const btn = c.querySelector('.expand-btn');
+                    if (btn) btn.childNodes[0].textContent = 'Ver detalles ';
+                }
+            });
+            card.classList.toggle('expanded');
+            const btn = card.querySelector('.expand-btn');
+            if (btn) {
+                btn.childNodes[0].textContent = card.classList.contains('expanded') ? 'Ocultar detalles ' : 'Ver detalles ';
+            }
+        }
+
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card, .timeline-item, .objective-item, .team-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
