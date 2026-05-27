@@ -577,9 +577,13 @@
         .team-grid {
             max-width: 1280px;
             margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
             gap: 24px;
+        }
+        .team-grid .team-card {
+            flex: 0 1 340px;
         }
         .team-card {
             background: white;
@@ -748,7 +752,7 @@
             .hero { padding: 60px 24px 80px; }
             .section { padding: 60px 24px; }
             .cards-grid { grid-template-columns: 1fr; }
-            .team-grid { grid-template-columns: 1fr; }
+            .team-grid .team-card { flex: 0 1 100%; }
             .footer-grid { grid-template-columns: 1fr; gap: 32px; }
             .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
             .partners-logos { gap: 16px; }
@@ -1416,3 +1420,4 @@
     </script>
 </body>
 </html>
+
